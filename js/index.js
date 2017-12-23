@@ -1,0 +1,71 @@
+import '../css/style.css'
+
+import { readFileSync } from 'fs'
+
+import { Observable } from 'rxjs'
+import Fuse from 'fuse.js'
+
+// Read contents as a string
+const prefixes = readFileSync('./data/prefix.txt', 'utf8')
+const suffixes = readFileSync('./data/prefix.txt', 'utf8')
+const stems = readFileSync('./data/prefix.txt', 'utf8')
+
+const lib = []
+
+function addToLib(lib, tsv, type) {
+  tsv.split('\n').forEach(line => {
+    const [term, def] = line.split('\t')
+
+    lib.push({
+      type,
+      term,
+      def
+    })
+  })
+}
+
+addToLib(lib, prefixes, 'prefix')
+addToLib(lib, suffixes, 'suffix')
+addToLib(lib, stems, 'stem')
+
+const fuse = new Fuse(lib, {
+  shouldSort: true,
+  threshold: 0.6,
+  location: 0,
+  distance: 100,
+  maxPatternLength: 32,
+  minMatchCharLength: 1,
+  keys: ['term']
+})
+
+const $search = document.querySelector('.search-input')
+const $results = document.querySelector('.results')
+
+const search$ = Observable.fromEvent($search, 'input')
+
+search$.subscribe(e => {
+  const results = fuse.search($search.value.trim()).filter(x => x.term)
+
+  $results.innerHTML = ''
+
+  results.forEach(result => {
+    const $result = document.createElement('div')
+    const $type = document.createElement('div')
+    const $term = document.createElement('div')
+    const $def = document.createElement('div')
+
+    $type.textContent = result.type
+    $term.textContent = result.term
+    $def.textContent = result.def
+
+    $type.classList.add('result-type')
+    $term.classList.add('result-term')
+    $def.classList.add('result-def')
+
+    $result.appendChild($type)
+    $result.appendChild($term)
+    $result.appendChild($def)
+
+    $results.appendChild($result)
+  })
+})
