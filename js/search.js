@@ -44,7 +44,9 @@ const $results = document.querySelector('.results')
 const search$ = Observable.fromEvent($search, 'input')
 
 search$.subscribe(e => {
-  const results = fuse.search($search.value.trim()).filter(x => x.term)
+  const results = fuse
+    .search($search.value.trim())
+    .filter((x, i) => x.term && i < 50)
 
   $results.innerHTML = ''
 
