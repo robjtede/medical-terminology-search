@@ -4,6 +4,7 @@ import { readFileSync } from 'fs'
 
 import { Observable } from 'rxjs'
 import Fuse from 'fuse.js'
+import Clipboard from 'clipboard'
 
 // Read contents as a string
 const prefixes = readFileSync('./data/prefix.txt', 'utf8')
@@ -43,6 +44,8 @@ const $results = document.querySelector('.results')
 
 const search$ = Observable.fromEvent($search, 'input')
 
+$search.focus()
+
 search$.subscribe(e => {
   const results = fuse
     .search($search.value.trim())
@@ -55,15 +58,22 @@ search$.subscribe(e => {
     const $type = document.createElement('div')
     const $term = document.createElement('div')
     const $def = document.createElement('div')
+    const $clipWrap = document.createElement('div')
+    const $button = document.createElement('button')
 
     $type.textContent = result.type
     $term.textContent = result.term
     $def.textContent = result.def
 
+    $button.textContent = '📋️ Copy Definition'
+    $button.classList.add('clipboard')
+    $button.dataset.clipboardText = result.def
+
     $result.classList.add('result')
     $type.classList.add('result-type')
     $term.classList.add('result-term')
     $def.classList.add('result-def')
+    $clipWrap.classList.add('clipboard-wrap')
 
     $result.classList.add(`result-type-${result.type}`)
 
@@ -71,6 +81,11 @@ search$.subscribe(e => {
     $result.appendChild($term)
     $result.appendChild($def)
 
+    $clipWrap.appendChild($button)
+    $result.appendChild($clipWrap)
+
     $results.appendChild($result)
   })
+
+  new Clipboard('.clipboard')
 })
