@@ -1,18 +1,24 @@
 {
   "name": "medical-terminology-search",
   "version": "0.0.1",
-  "description": "",
+  "description": "Medical terminology search tool for Kai",
   "main": "index.html",
   "scripts": {
+    "start": "parcel index.html",
     "test": "echo \"Error: no test specified\" && exit 1"
   },
   "repository": {
     "type": "git",
     "url": "git@git.robjte.de:rob/medical-terminology-search.git"
   },
-  "author": "",
+  "author": {
+    "name": "Rob Ede",
+    "email": "robjtede@icloud.com"
+  },
   "license": "ISC",
   "devDependencies": {
-    "browser-sync": "^2.21.0"
+    "parcel-bundler": "^1.3.0",
+    "postcss-cssnext": "^3.0.2",
+    "postcss-modules": "^1.1.0"
   }
 }
