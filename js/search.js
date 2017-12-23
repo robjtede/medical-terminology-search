@@ -85,7 +85,7 @@ search$.subscribe(e => {
     $result.appendChild($clipWrap)
 
     $results.appendChild($result)
-  })
 
-  new Clipboard('.clipboard')
+    new Clipboard($button)
+  })
 })
