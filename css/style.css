@@ -1,1 +1,8 @@
+@import './layout.css';
+@import './header.css';
+@import './main.css';
 
+:root {
+  font-family: system-ui;
+  font-size: 20px;
+}

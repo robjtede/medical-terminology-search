@@ -1,0 +1,10 @@
+main {
+  & .result {
+    border: 1px solid grey;
+    padding: 1rem;
+  }
+
+  & .result + .result {
+    margin-top: 1rem;
+  }
+}

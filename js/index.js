@@ -7,8 +7,8 @@ import Fuse from 'fuse.js'
 
 // Read contents as a string
 const prefixes = readFileSync('./data/prefix.txt', 'utf8')
-const suffixes = readFileSync('./data/prefix.txt', 'utf8')
-const stems = readFileSync('./data/prefix.txt', 'utf8')
+const suffixes = readFileSync('./data/suffix.txt', 'utf8')
+const stems = readFileSync('./data/stem.txt', 'utf8')
 
 const lib = []
 
@@ -58,6 +58,7 @@ search$.subscribe(e => {
     $term.textContent = result.term
     $def.textContent = result.def
 
+    $result.classList.add('result')
     $type.classList.add('result-type')
     $term.classList.add('result-term')
     $def.classList.add('result-def')
