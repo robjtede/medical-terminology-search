@@ -1,10 +1,58 @@
 main {
   & .result {
-    border: 1px solid grey;
-    padding: 1rem;
+    display: grid;
+    grid-template-rows: auto auto;
+    grid-template-columns: auto 1fr;
+    grid-template-areas: 'type term' 'type def';
+    justify-content: end;
+    align-items: center;
+
+    border: 1px solid lightgrey;
+
+    & + .result {
+      margin-top: 1rem;
+    }
+
+    & .result-type {
+      grid-area: type;
+      align-self: stretch;
+      padding: 0.5rem;
+
+      text-align: center;
+      writing-mode: vertical-lr;
+    }
+
+    &.result-type-prefix {
+      & .result-type {
+        background-color: yellowgreen;
+      }
+    }
+    &.result-type-suffix {
+      & .result-type {
+        background-color: skyblue;
+      }
+    }
+    &.result-type-stem {
+      & .result-type {
+        background-color: tomato;
+      }
+    }
+
+    & .result-term {
+      grid-area: term;
+      padding: 0.4em 0.5em 0.2em;
+
+      font-size: 1.2rem;
+      font-weight: bold;
+    }
+
+    & .result-def {
+      grid-area: def;
+      padding: 0.1em 0.4em 0.5em;
+    }
   }
 
-  & .result + .result {
-    margin-top: 1rem;
+  & .result-type-stem {
+    background-color: #fff;
   }
 }

@@ -63,6 +63,8 @@ search$.subscribe(e => {
     $term.classList.add('result-term')
     $def.classList.add('result-def')
 
+    $result.classList.add(`result-type-${result.type}`)
+
     $result.appendChild($type)
     $result.appendChild($term)
     $result.appendChild($def)
