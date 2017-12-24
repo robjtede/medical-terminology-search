@@ -37,7 +37,7 @@ const fuse = new Fuse(lib, {
   shouldSort: true,
   threshold: 0.5,
   location: 0,
-  distance: 10,
+  distance: 20,
   minMatchCharLength: 1,
   keys: ['dashless']
 })
@@ -103,13 +103,17 @@ changes$.subscribe(e => {
     $results.appendChild($result)
 
     new Clipboard($button)
+
+    $button.addEventListener('click', ev => {
+      $search.focus()
+    })
   })
 })
 
 function setFilter(filter, e) {
+  console.log(e)
   if (e) e.preventDefault()
   document.forms.filter.filter.value = filter
-  return false
 }
 
 const keys = new Keys(document)

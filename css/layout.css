@@ -32,7 +32,7 @@ body {
     display: grid;
     grid-template-rows: auto;
     grid-template-columns: auto;
-    justify-content: start;
+    justify-content: stretch;
     align-items: center;
 
     overflow-y: scroll;

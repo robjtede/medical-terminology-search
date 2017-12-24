@@ -5,7 +5,10 @@ main {
     grid-template-columns: auto 1fr;
     grid-template-areas: 'type term' 'type def' 'type clip';
     justify-content: end;
-    align-items: center;
+    align-items: stretch;
+
+    width: 100%;
+    max-width: 700px;
 
     border: 1px solid lightgrey;
 
