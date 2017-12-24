@@ -2,7 +2,7 @@ import '../css/style.css'
 
 import { readFileSync } from 'fs'
 
-import { Observable } from 'rxjs'
+import { Observable, Subject } from 'rxjs'
 import Fuse from 'fuse.js'
 import Clipboard from 'clipboard'
 import Keys from 'combokeys'
@@ -49,14 +49,15 @@ const $radios = document.forms.filter.filter
 
 $search.focus()
 
+const keybinds$ = new Subject()
 const search$ = Observable.fromEvent($search, 'input')
 const filters$ = Array.from($radios)
   .map(input => Observable.fromEvent(input, 'change'))
   .reduce((acc, ev$) => Observable.merge(acc, ev$))
 
-const changes$ = Observable.merge(filters$, search$)
+const changes$ = Observable.merge(filters$, search$, keybinds$)
 
-changes$.subscribe(e => {
+changes$.subscribe(_ => {
   $search.focus()
 
   const filter = document.forms.filter.filter.value.replace('all', '')
@@ -111,9 +112,9 @@ changes$.subscribe(e => {
 })
 
 function setFilter(filter, e) {
-  console.log(e)
   if (e) e.preventDefault()
   document.forms.filter.filter.value = filter
+  keybinds$.next(e)
 }
 
 const keys = new Keys(document)
