@@ -19,7 +19,9 @@ header {
 
       & .keybind {
         float: right;
+
         color: grey;
+        font-family: monospace;
       }
     }
   }

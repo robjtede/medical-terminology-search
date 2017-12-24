@@ -33,8 +33,11 @@ addToLib(lib, stems, 'stem')
 
 const fuse = new Fuse(lib, {
   shouldSort: true,
-  threshold: 0.5,
-  // minMatchCharLength: 1,
+  threshold: 0.2,
+  location: 1,
+  distance: 8,
+  minMatchCharLength: 1,
+  // includeScore: true,
   keys: ['term']
 })
 
@@ -53,6 +56,8 @@ const filters$ = Array.from($radios)
 const changes$ = Observable.merge(filters$, search$)
 
 changes$.subscribe(e => {
+  $search.focus()
+
   const filter = document.forms.filter.filter.value.replace('all', '')
 
   const results = fuse
