@@ -39,6 +39,7 @@ const fuse = new Fuse(lib, {
   keys: ['term']
 })
 
+const $mainWrap = document.querySelector('.main')
 const $search = document.querySelector('.search-input')
 const $results = document.querySelector('.results')
 
@@ -51,6 +52,7 @@ search$.subscribe(e => {
     .search($search.value.trim())
     .filter((x, i) => x.term && i < 50)
 
+  $mainWrap.scrollTop = 0
   $results.innerHTML = ''
 
   results.forEach(result => {
