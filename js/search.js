@@ -35,9 +35,9 @@ addToLib(lib, stems, 'stem')
 
 const fuse = new Fuse(lib, {
   shouldSort: true,
-  threshold: 0.2,
+  threshold: 0.5,
   location: 0,
-  distance: 8,
+  distance: 10,
   minMatchCharLength: 1,
   keys: ['dashless']
 })
