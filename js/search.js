@@ -18,10 +18,12 @@ const lib = []
 function addToLib(lib, tsv, type) {
   tsv.split('\n').forEach(line => {
     const [term, def] = line.split('\t')
+    const dashless = term.replace('-', '').split(' ')[0]
 
     lib.push({
       type,
       term,
+      dashless,
       def
     })
   })
@@ -34,11 +36,10 @@ addToLib(lib, stems, 'stem')
 const fuse = new Fuse(lib, {
   shouldSort: true,
   threshold: 0.2,
-  location: 1,
+  location: 0,
   distance: 8,
   minMatchCharLength: 1,
-  // includeScore: true,
-  keys: ['term']
+  keys: ['dashless']
 })
 
 const $mainWrap = document.querySelector('.main')
