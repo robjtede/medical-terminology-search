@@ -16,6 +16,11 @@ header {
 
     & label {
       display: block;
+
+      & .keybind {
+        float: right;
+        color: grey;
+      }
     }
   }
 }

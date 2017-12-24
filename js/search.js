@@ -5,6 +5,8 @@ import { readFileSync } from 'fs'
 import { Observable } from 'rxjs'
 import Fuse from 'fuse.js'
 import Clipboard from 'clipboard'
+import Keys from 'combokeys'
+import bindGlobal from 'combokeys/plugins/global-bind'
 
 // Read contents as a string
 const prefixes = readFileSync('./data/prefix.txt', 'utf8')
@@ -32,6 +34,7 @@ addToLib(lib, stems, 'stem')
 const fuse = new Fuse(lib, {
   shouldSort: true,
   threshold: 0.5,
+  // minMatchCharLength: 1,
   keys: ['term']
 })
 
@@ -50,7 +53,7 @@ const filters$ = Array.from($radios)
 const changes$ = Observable.merge(filters$, search$)
 
 changes$.subscribe(e => {
-  const filter = document.forms.filter.filter.value
+  const filter = document.forms.filter.filter.value.replace('all', '')
 
   const results = fuse
     .search($search.value.trim())
@@ -96,3 +99,17 @@ changes$.subscribe(e => {
     new Clipboard($button)
   })
 })
+
+function setFilter(filter, e) {
+  if (e) e.preventDefault()
+  document.forms.filter.filter.value = filter
+  return false
+}
+
+const keys = new Keys(document)
+bindGlobal(keys)
+
+keys.bindGlobal('mod+1', e => setFilter('all', e))
+keys.bindGlobal('mod+2', e => setFilter('prefix', e))
+keys.bindGlobal('mod+3', e => setFilter('suffix', e))
+keys.bindGlobal('mod+4', e => setFilter('stem', e))
