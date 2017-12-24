@@ -17,6 +17,25 @@
         <h1>Search:</h1>
         <input type="text" tabindex="1" class="search-input">
       </label>
+
+      <form name="filter" class="filter-wrap">
+        <label>
+          <input type="radio" name="filter" value="" checked>
+          All
+        </label>
+        <label>
+          <input type="radio" name="filter" value="prefix">
+          Prefixes
+        </label>
+        <label>
+          <input type="radio" name="filter" value="suffix">
+          Suffixes
+        </label>
+        <label>
+          <input type="radio" name="filter" value="stem">
+          Stems
+        </label>
+      </form>
     </header>
   </div>
 

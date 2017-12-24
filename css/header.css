@@ -10,4 +10,12 @@ header {
 
     font-size: inherit;
   }
+
+  & form {
+    margin-top: 1rem;
+
+    & label {
+      display: block;
+    }
+  }
 }

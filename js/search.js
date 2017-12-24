@@ -38,15 +38,24 @@ const fuse = new Fuse(lib, {
 const $mainWrap = document.querySelector('.main')
 const $search = document.querySelector('.search-input')
 const $results = document.querySelector('.results')
-
-const search$ = Observable.fromEvent($search, 'input')
+const $radios = document.forms.filter.filter
 
 $search.focus()
 
-search$.subscribe(e => {
+const search$ = Observable.fromEvent($search, 'input')
+const filters$ = Array.from($radios)
+  .map(input => Observable.fromEvent(input, 'change'))
+  .reduce((acc, ev$) => Observable.merge(acc, ev$))
+
+const changes$ = Observable.merge(filters$, search$)
+
+changes$.subscribe(e => {
+  const filter = document.forms.filter.filter.value
+
   const results = fuse
     .search($search.value.trim())
-    .filter((x, i) => x.term && i < 50)
+    .filter(({ term }, i) => term && i < 50)
+    .filter(({ type }) => (filter ? type === filter : true))
 
   $mainWrap.scrollTop = 0
   $results.innerHTML = ''
