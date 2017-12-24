@@ -15,10 +15,12 @@ const stems = readFileSync('./data/stem.txt', 'utf8')
 
 const lib = []
 
+const reDashless = /[-,()]/
+
 function addToLib(lib, tsv, type) {
   tsv.split('\n').forEach(line => {
     const [term, def] = line.split('\t')
-    const dashless = term.replace('-', '').split(' ')[0]
+    const dashless = term.replace(reDashless, '')
 
     lib.push({
       type,
