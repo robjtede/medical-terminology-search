@@ -104,11 +104,11 @@ changes$.subscribe(_ => {
 
     $results.appendChild($result)
 
+    new Clipboard($button)
+
     $button.addEventListener('click', ev => {
       $search.focus()
     })
-
-    new Clipboard($button)
   })
 })
 
