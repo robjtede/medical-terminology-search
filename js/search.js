@@ -19,7 +19,7 @@ function addToLib(lib, data) {
   Array.prototype.push.apply(lib, data)
 }
 
-addToLib(lib, stems.data)
+// addToLib(lib, stems.data)
 addToLib(lib, prefixes.data)
 addToLib(lib, suffixes.data)
 addToLib(lib, compsuff.data)
@@ -28,7 +28,7 @@ const fuse = new Fuse(lib, {
   shouldSort: true,
   threshold: 0.5,
   location: 0,
-  distance: 20,
+  distance: 25,
   minMatchCharLength: 1,
   keys: ['_search']
 })

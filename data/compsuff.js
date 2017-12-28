@@ -20,7 +20,7 @@ const tsv = `–ectasia, –ectasis	compound suffix form	dilation, enlargement
 –tomy	compound suffix form	surgical incision`
 
 export function parse(data, headers) {
-  const reDashless = /[-,()]/
+  const reDashless = /[-,()*]/
 
   return data.split('\n').reduce((results, row) => {
     const fields = row.split('\t').reduce((result, val, idx) => {
