@@ -1,4 +1,4 @@
-a- (an- before a vowel or h)	not, without, lacking, deficient
+const tsv = `a- (an- before a vowel or h)	not, without, lacking, deficient
 ab- (a- rarely before certain consonants; abs- before c and t)	away from
 ad- (ac- before c; af- before f; ag- before g; al- before l; an- before n; ap- before p; as- before s; a- before sp; at before t)	to, toward
 ambi-	both
@@ -58,4 +58,72 @@ sub- (suf- before f; sup- before p)	under
 super- (often supra-)	over, above; excess
 trans-	across, through
 syn- (sym- before b, p, and m; n assimilates or is dropped before l and s)	together, with, joined
-ultra-	beyond, excess
+ultra-	beyond, excess`
+
+export function parse(data, headers) {
+  const reDashless = /[-,()]/
+
+  return data.split('\n').reduce((results, row) => {
+    const fields = row.split('\t').reduce((result, val, idx) => {
+      return Object.assign({}, result, { [headers[idx]]: val })
+    }, {})
+
+    fields.type = 'prefix'
+    fields._search = fields.term.replace(reDashless, '')
+    fields._copy = [fields.term.toLowerCase(), fields.definition]
+
+    fields.copy = function(seperator) {
+      return this._copy.join(seperator)
+    }
+
+    return [...results, fields]
+  }, [])
+}
+
+export function createResult(result) {
+  const $result = document.createElement('div')
+  const $type = document.createElement('div')
+  const $term = document.createElement('div')
+  const $def = document.createElement('div')
+  const $clipWrap = document.createElement('div')
+  const $button = document.createElement('button')
+
+  $type.textContent = result.type
+  $term.textContent = result.term
+  $def.textContent = result.definition
+
+  $button.textContent = '📋️ Copy Definition'
+  $button.classList.add('clipboard')
+  $button.dataset.clipboardText = result.copy('\t\t')
+
+  $result.classList.add('result')
+  $type.classList.add('result-type')
+  $term.classList.add('result-term')
+  $def.classList.add('result-def')
+  $clipWrap.classList.add('clipboard-wrap')
+
+  $result.classList.add(`result-type-${result.type}`)
+
+  $result.appendChild($type)
+  $result.appendChild($term)
+  $result.appendChild($def)
+
+  $clipWrap.appendChild($button)
+  $result.appendChild($clipWrap)
+
+  $button.addEventListener('click', ev => {
+    $search.focus()
+  })
+
+  return [$result, $button]
+}
+
+// 'term',
+// 'exceptions',
+// 'pos',
+// 'definition',
+// 'foreign',
+// 'chapter',
+
+export const schema = ['term', 'definition']
+export const data = parse(tsv, schema)

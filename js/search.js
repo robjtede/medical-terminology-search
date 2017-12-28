@@ -8,32 +8,21 @@ import Clipboard from 'clipboard'
 import Keys from 'combokeys'
 import bindGlobal from 'combokeys/plugins/global-bind'
 
-// Read contents as a string
-const prefixes = readFileSync('./data/prefix.txt', 'utf8')
-const suffixes = readFileSync('./data/suffix.txt', 'utf8')
-const stems = readFileSync('./data/stem.txt', 'utf8')
+import * as stems from '../data/stem'
+import * as prefixes from '../data/prefix'
+import * as suffixes from '../data/suffix'
 
 const lib = []
 
-const reDashless = /[-,()]/
-
-function addToLib(lib, tsv, type) {
-  tsv.split('\n').forEach(line => {
-    const [term, def] = line.split('\t')
-    const dashless = term.replace(reDashless, '')
-
-    lib.push({
-      type,
-      term,
-      dashless,
-      def
-    })
-  })
+function addToLib(lib, data) {
+  Array.prototype.push.apply(lib, data)
 }
 
-addToLib(lib, prefixes, 'prefix')
-addToLib(lib, suffixes, 'suffix')
-addToLib(lib, stems, 'stem')
+addToLib(lib, stems.data)
+addToLib(lib, prefixes.data)
+addToLib(lib, suffixes.data)
+
+console.log(lib)
 
 const fuse = new Fuse(lib, {
   shouldSort: true,
@@ -41,7 +30,7 @@ const fuse = new Fuse(lib, {
   location: 0,
   distance: 20,
   minMatchCharLength: 1,
-  keys: ['dashless']
+  keys: ['_search']
 })
 
 const $mainWrap = document.querySelector('.main')
@@ -73,43 +62,20 @@ changes$.subscribe(_ => {
   $results.innerHTML = ''
 
   results.forEach(result => {
-    const $result = document.createElement('div')
-    const $type = document.createElement('div')
-    const $term = document.createElement('div')
-    const $def = document.createElement('div')
-    const $clipWrap = document.createElement('div')
-    const $button = document.createElement('button')
-
-    $type.textContent = result.type
-    $term.textContent = result.term
-    $def.textContent = result.def
-
-    $button.textContent = '📋️ Copy Definition'
-    $button.classList.add('clipboard')
-    $button.dataset.clipboardText = result.def
-
-    $result.classList.add('result')
-    $type.classList.add('result-type')
-    $term.classList.add('result-term')
-    $def.classList.add('result-def')
-    $clipWrap.classList.add('clipboard-wrap')
-
-    $result.classList.add(`result-type-${result.type}`)
-
-    $result.appendChild($type)
-    $result.appendChild($term)
-    $result.appendChild($def)
-
-    $clipWrap.appendChild($button)
-    $result.appendChild($clipWrap)
+    const [$result, $button] =
+      result.type === 'prefix'
+        ? stems.createResult(result)
+        : result.type === 'suffix'
+          ? stems.createResult(result)
+          : stems.createResult(result)
 
     $results.appendChild($result)
-
-    new Clipboard($button)
 
     $button.addEventListener('click', ev => {
       $search.focus()
     })
+
+    new Clipboard($button)
   })
 })
 
