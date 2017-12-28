@@ -17,7 +17,8 @@ const tsv = `-ectasia, -ectasis	compound suffix form	dilation, enlargement
 -scope	compound suffix form	an instrument for examining
 -scopy	compound suffix form	examination
 -tome	compound suffix form	a surgical instrument for cutting
--tomy	compound suffix form	surgical incision`
+-tomy	compound suffix form	surgical incision
+-emphraxis	compound suffix form	from -phrac and -sis`
 
 export function parse(data, headers) {
   const reDashless = /[-,()*]/
