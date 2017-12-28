@@ -1,4 +1,4 @@
-const tsv = `-a	noun forming suffix	state, condition
+const tsv = `-a	noun forming suffix	state, condition, procedure, process
 -able	adjective forming suffix	capable of (being), able to
 -ac (rare)	adjective forming suffix	pertaining to, located in
 -ad	adverbs forming suffix	indicates direction toward a part of the body: toward
@@ -8,7 +8,7 @@ const tsv = `-a	noun forming suffix	state, condition
 -arium	noun forming suffix	denotes a place for something: place for
 -ary	adjective forming suffix	pertaining to
 -ary	noun forming suffix	denotes a place for something: place for
--asia, -asis (rare)	form abstract nouns	state, condition
+-asia, -asis (rare)	form abstract nouns	state, condition, procedure, process
 -ate	adjective forming suffix	having the form of, possessing
 -ation	forms nouns indicating an action or process	the act of (being), the result of (being), something that is
 -ce	noun forming suffix	the act of (being), the state of (being)
@@ -18,11 +18,11 @@ const tsv = `-a	noun forming suffix	state, condition
 -eal	adjective forming suffix	pertaining to, located in
 -ean	adjective forming suffix	pertaining to, located in
 -ellus, -ella, -ellum	form diminutives	small
--ema	noun forming suffix	state, condition
+-ema	noun forming suffix	state, condition, procedure, process
 -esis	noun forming suffix	state, condition, procedure
 -etic	forms adjectives, often from nouns ending in -esis	pertaining to
--ia	forms abstract nouns. In many instances -ia appears in English as -y	state, condition
--ia	noun forming suffix	state, condition
+-ia	forms abstract nouns. In many instances -ia appears in English as -y	state, condition, procedure, process
+-ia	noun forming suffix	state, condition, procedure, process
 -iac (rare)	noun forming suffix	person afflicted with
 -ian	noun forming suffix	indicates an expert in a certain field
 -iasis	noun forming suffix	disease, abnormal condition, abnormal presence of
@@ -59,8 +59,8 @@ const tsv = `-a	noun forming suffix	state, condition
 -osis	noun forming suffix	abnormal or diseased condition
 -otic	forms adjectives from nouns in -osis	pertaining to
 -ous	adjective forming suffix	pertaining to, characterized by, full of
--sia	noun forming suffix	state, condition
--sis	noun forming suffix	state, condition
+-sia	noun forming suffix	state, condition, procedure, process
+-sis	noun forming suffix	state, condition, procedure, process
 -ter	noun forming suffix	instrument, device
 -tic	forms adjectives from nouns in -sis	pertaining to; many words ending in -tic have come to be used as nouns: drug, agent; person suffering from a certain disability
 -tics	form nouns indicating a particular science or study	see -ics -ty
@@ -68,7 +68,7 @@ const tsv = `-a	noun forming suffix	state, condition
 -ulus, -ula, -ulum	form diminutives	small
 -ure, -ura	form nouns	result of (an action)
 -us	noun forming suffix	condition, person (sometimes a malformed fetus)
--y	noun forming suffix	state, condition
+-y	noun forming suffix	state, condition, procedure, process
 -ant	noun forming suffix	forms adjectives translated with -ing added to the meaning of a verb; forms nouns meaning a person who or thing that does something
 -ase	noun forming suffix	forms names of enzymes
 -ate	noun forming suffix	forms names of chemical substances
