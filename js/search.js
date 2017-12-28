@@ -19,7 +19,7 @@ function addToLib(lib, data) {
   Array.prototype.push.apply(lib, data)
 }
 
-// addToLib(lib, stems.data)
+addToLib(lib, stems.data)
 addToLib(lib, prefixes.data)
 addToLib(lib, suffixes.data)
 addToLib(lib, compsuff.data)
