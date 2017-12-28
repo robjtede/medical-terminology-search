@@ -47,6 +47,12 @@ main {
       }
     }
 
+    &.result-type-compsuff {
+      & .result-type {
+        background-color: hotpink;
+      }
+    }
+
     & .result-term,
     & .result-def,
     & .clipboard-wrap {
@@ -73,9 +79,5 @@ main {
         font-size: 0.8rem;
       }
     }
-  }
-
-  & .result-type-stem {
-    background-color: #fff;
   }
 }

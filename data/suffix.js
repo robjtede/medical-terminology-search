@@ -133,10 +133,6 @@ export function createResult(result) {
   $clipWrap.appendChild($button)
   $result.appendChild($clipWrap)
 
-  $button.addEventListener('click', ev => {
-    $search.focus()
-  })
-
   return [$result, $button]
 }
 

@@ -11,6 +11,7 @@ import bindGlobal from 'combokeys/plugins/global-bind'
 import * as stems from '../data/stem'
 import * as prefixes from '../data/prefix'
 import * as suffixes from '../data/suffix'
+import * as compsuff from '../data/compsuff'
 
 const lib = []
 
@@ -21,6 +22,7 @@ function addToLib(lib, data) {
 addToLib(lib, stems.data)
 addToLib(lib, prefixes.data)
 addToLib(lib, suffixes.data)
+addToLib(lib, compsuff.data)
 
 console.log(lib)
 
@@ -48,6 +50,28 @@ const filters$ = Array.from($radios)
 
 const changes$ = Observable.merge(filters$, search$, keybinds$)
 
+function createResult(result) {
+  const resultTypes = {
+    prefix: result => {
+      return prefixes.createResult(result)
+    },
+
+    suffix: result => {
+      return suffixes.createResult(result)
+    },
+
+    compsuff: result => {
+      return compsuff.createResult(result)
+    },
+
+    stem: result => {
+      return stems.createResult(result)
+    }
+  }
+
+  return resultTypes[result.type](result)
+}
+
 changes$.subscribe(_ => {
   $search.focus()
 
@@ -62,12 +86,7 @@ changes$.subscribe(_ => {
   $results.innerHTML = ''
 
   results.forEach(result => {
-    const [$result, $button] =
-      result.type === 'prefix'
-        ? stems.createResult(result)
-        : result.type === 'suffix'
-          ? stems.createResult(result)
-          : stems.createResult(result)
+    const [$result, $button] = createResult(result)
 
     $results.appendChild($result)
 
@@ -91,4 +110,5 @@ bindGlobal(keys)
 keys.bindGlobal('mod+1', e => setFilter('all', e))
 keys.bindGlobal('mod+2', e => setFilter('prefix', e))
 keys.bindGlobal('mod+3', e => setFilter('suffix', e))
-keys.bindGlobal('mod+4', e => setFilter('stem', e))
+keys.bindGlobal('mod+4', e => setFilter('compsuff', e))
+keys.bindGlobal('mod+5', e => setFilter('stem', e))
