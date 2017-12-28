@@ -102,40 +102,6 @@ export function parse(data, headers) {
   }, [])
 }
 
-export function createResult(result) {
-  const $result = document.createElement('div')
-  const $type = document.createElement('div')
-  const $term = document.createElement('div')
-  const $def = document.createElement('div')
-  const $clipWrap = document.createElement('div')
-  const $button = document.createElement('button')
-
-  $type.textContent = result.type
-  $term.textContent = result.term
-  $def.textContent = result.definition
-
-  $button.textContent = '📋️ Copy Definition'
-  $button.classList.add('clipboard')
-  $button.dataset.clipboardText = result.copy('\t\t')
-
-  $result.classList.add('result')
-  $type.classList.add('result-type')
-  $term.classList.add('result-term')
-  $def.classList.add('result-def')
-  $clipWrap.classList.add('clipboard-wrap')
-
-  $result.classList.add(`result-type-${result.type}`)
-
-  $result.appendChild($type)
-  $result.appendChild($term)
-  $result.appendChild($def)
-
-  $clipWrap.appendChild($button)
-  $result.appendChild($clipWrap)
-
-  return [$result, $button]
-}
-
 // 'term',
 // 'exceptions',
 // 'pos',

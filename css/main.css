@@ -3,7 +3,11 @@ main {
     display: grid;
     grid-template-rows: auto auto auto;
     grid-template-columns: auto 1fr;
-    grid-template-areas: 'type term' 'type def' 'type clip';
+    grid-template-areas:
+      'type term'
+      'type pos'
+      'type def'
+      'type clip';
     justify-content: end;
     align-items: stretch;
 
@@ -55,6 +59,7 @@ main {
 
     & .result-term,
     & .result-def,
+    & .result-pos,
     & .clipboard-wrap {
       padding: 0.4rem 0.5rem 0.2rem;
     }
@@ -68,6 +73,13 @@ main {
 
     & .result-def {
       grid-area: def;
+    }
+
+    & .result-pos {
+      grid-area: pos;
+      padding-top: 0;
+
+      color: grey;
     }
 
     & .clipboard-wrap {

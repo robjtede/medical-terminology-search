@@ -49,25 +49,41 @@ const filters$ = Array.from($radios)
 const changes$ = Observable.merge(filters$, search$, keybinds$)
 
 function createResult(result) {
-  const resultTypes = {
-    prefix: result => {
-      return prefixes.createResult(result)
-    },
+  const $result = document.createElement('div')
+  const $type = document.createElement('div')
+  const $term = document.createElement('div')
+  const $def = document.createElement('div')
+  const $pos = document.createElement('div')
+  const $clipWrap = document.createElement('div')
+  const $button = document.createElement('button')
 
-    suffix: result => {
-      return suffixes.createResult(result)
-    },
+  $type.textContent = result.type
+  $term.textContent = result.term
+  $def.textContent = result.definition
+  $pos.textContent = result.pos
 
-    compsuff: result => {
-      return compsuff.createResult(result)
-    },
+  $button.textContent = '📋️ Copy Definition'
+  $button.classList.add('clipboard')
+  $button.dataset.clipboardText = result.copy('\t\t')
 
-    stem: result => {
-      return stems.createResult(result)
-    }
-  }
+  $result.classList.add('result')
+  $type.classList.add('result-type')
+  $term.classList.add('result-term')
+  $def.classList.add('result-def')
+  $pos.classList.add('result-pos')
+  $clipWrap.classList.add('clipboard-wrap')
 
-  return resultTypes[result.type](result)
+  $result.classList.add(`result-type-${result.type}`)
+
+  $result.appendChild($type)
+  $result.appendChild($term)
+  $result.appendChild($def)
+  $result.appendChild($pos)
+
+  $clipWrap.appendChild($button)
+  $result.appendChild($clipWrap)
+
+  return [$result, $button]
 }
 
 changes$.subscribe(_ => {
