@@ -1,23 +1,23 @@
-const tsv = `–ectasia, –ectasis	compound suffix form	dilation, enlargement
-–ectomy	compound suffix form	surgical excision; removal of all (total excision) or part (partial excision) of an organ
-–gen*	compound suffix form	substance that produces (something)
-–genesis	compound suffix form	formation, origin
-–genic	compound suffix form	causing, producing, caused
-–genous	compound suffix form	by, produced by or in
-–gram	compound suffix form	a record of the activity of an organ (often an x–ray)
-–graph	compound suffix form	an instrument for recording the activity of an organ
-–graphy	compound suffix form	(1) the recording of the activity of an organ (usually by x–ray examination)
-–lysis	compound suffix form	dissolution, reduction, decomposition, disintegration
-–lytic	compound suffix form	pertaining to dissolution or decomposition, disintegration
-–pathy	compound suffix form	disease
-–ptosis	compound suffix form	dropping, sagging, prolapse (of an organ or part)
-–rrhagia	compound suffix form	profuse discharge, hemorrhage
-–rrhea	compound suffix form	profuse discharge, excessive secretion
-–rrhexis	compound suffix form	bursting (of tissues), rupture
-–scope	compound suffix form	an instrument for examining
-–scopy	compound suffix form	examination
-–tome	compound suffix form	a surgical instrument for cutting
-–tomy	compound suffix form	surgical incision`
+const tsv = `-ectasia, -ectasis	compound suffix form	dilation, enlargement
+-ectomy	compound suffix form	surgical excision; removal of all (total excision) or part (partial excision) of an organ
+-gen*	compound suffix form	substance that produces (something)
+-genesis	compound suffix form	formation, origin
+-genic	compound suffix form	causing, producing, caused
+-genous	compound suffix form	by, produced by or in
+-gram	compound suffix form	a record of the activity of an organ (often an x-ray)
+-graph	compound suffix form	an instrument for recording the activity of an organ
+-graphy	compound suffix form	(1) the recording of the activity of an organ (usually by x-ray examination)
+-lysis	compound suffix form	dissolution, reduction, decomposition, disintegration
+-lytic	compound suffix form	pertaining to dissolution or decomposition, disintegration
+-pathy	compound suffix form	disease
+-ptosis	compound suffix form	dropping, sagging, prolapse (of an organ or part)
+-rrhagia	compound suffix form	profuse discharge, hemorrhage
+-rrhea	compound suffix form	profuse discharge, excessive secretion
+-rrhexis	compound suffix form	bursting (of tissues), rupture
+-scope	compound suffix form	an instrument for examining
+-scopy	compound suffix form	examination
+-tome	compound suffix form	a surgical instrument for cutting
+-tomy	compound suffix form	surgical incision`
 
 export function parse(data, headers) {
   const reDashless = /[-,()*]/
