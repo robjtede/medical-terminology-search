@@ -1,64 +1,64 @@
-const tsv = `a- (an- before a vowel or h)	not, without, lacking, deficient
-ab- (a- rarely before certain consonants; abs- before c and t)	away from
-ad- (ac- before c; af- before f; ag- before g; al- before l; an- before n; ap- before p; as- before s; a- before sp; at before t)	to, toward
-ambi-	both
-amphi-, ampho-	on both sides, around, both
-ana-	up, back, against
-ante-	before, forward
-anti- (ant- often before a vowel or h; hyphenated before i)	against, opposed to, preventing, relieving
-apo-	away from
-bi- (bin-, bis-)	two, twice, double, both
-cata- (cat- before a vowel or h)	downward; disordered
-circum-	around
-con- (co- before h; col- before l; com- before e, m, and p; cor- before r)	together, with; thoroughly, very
-contra-	against, opposite
-de-	down, away from, absent
-di- (rarely dis-)	two, twice, double
-dia- (di- before a vowel)	through, across, apart
-dis- (di- before g, v, and usually before l; dif- before f )	apart, away
-dys-	difficult, painful, defective, abnormal
-ec- (ex- before a vowel)	out of, away from
-ecto- (ect- often before a vowel)	outside of
-en- (em- before b, m, and p)	in, into, within
-endo-, ento- (end-, ent- before a vowel)	within
-epi- (ep- before a vowel or h)	upon, over, above
-eso-	within, inner, inward
-eu-	good, normal, healthy
-ex- (e- before certain consonants; ef- before f )	out of, away from
-exo-	outside, from the outside, toward the outside
-extra- (rarely extro-)	on the outside, beyond
-hemi-	half, partial; (often) one side of the body
-heter-, hetero-	different, other, relationship to another
-homo-, homeo-	same, likeness
-hyper-	over, above, excessive, beyond normal
-hypo- (hyp- before a vowel or h)	under, deficient, below normal
-in- (il- before l; im- before b, m, and p; ir- before r)	in, into
-in- (il- before l; im- before b, m, and p; ir- before r)	not
-in- (il- before l; im- before b, m, and p; ir- before r)	very, thoroughly
-infra-	beneath, below inter-: between
-intra- (rarely intro-)	within
-meta- (met- before a vowel or h)	change, transformation, after, behind
-mono- (mon-before a vowel or h)	one, single
-mult- (often multi-)	many, much, affecting many parts
-non-	not
-ob- (oc- before c; op- before p)	against, toward; very, thoroughly
-para- (often par- before a vowel)	alongside, around, abnormal, beyond
-per- (pel- before l)	through; very, thoroughly
-peri-	around, surrounding
-post-	after, following, behind
-pre-	before, in front of
-pro-	before
-pro-	forward, in front
-pros-, prosth-	in place of
-re-	back, again
-retro-	backward, in back, behind
-se-	apart, away from
-semi-	half
-sub- (suf- before f; sup- before p)	under
-super- (often supra-)	over, above; excess
-trans-	across, through
-syn- (sym- before b, p, and m; n assimilates or is dropped before l and s)	together, with, joined
-ultra-	beyond, excess`
+const tsv = `a- (an- before a vowel or h)		prefix	not, without, lacking, deficient
+ab- (a- rarely before certain consonants; abs- before c and t)		prefix	away from
+ad- (ac- before c; af- before f; ag- before g; al- before l; an- before n; ap- before p; as- before s; a- before sp; at before t)		prefix	to, toward
+ambi-		prefix	both
+amphi-, ampho-		prefix	on both sides, around, both
+ana-		prefix	up, back, against
+ante-		prefix	before, forward
+anti- (ant- often before a vowel or h; hyphenated before i)		prefix	against, opposed to, preventing, relieving
+apo-		prefix	away from
+bi- (bin-, bis-)		prefix	two, twice, double, both
+cata- (cat- before a vowel or h)		prefix	downward; disordered
+circum-		prefix	around
+con- (co- before h; col- before l; com- before e, m, and p; cor- before r)		prefix	together, with; thoroughly, very
+contra-		prefix	against, opposite
+de-		prefix	down, away from, absent
+di- (rarely dis-)		prefix	two, twice, double
+dia- (di- before a vowel)		prefix	through, across, apart
+dis- (di- before g, v, and usually before l; dif- before f )		prefix	apart, away
+dys-		prefix	difficult, painful, defective, abnormal
+ec- (ex- before a vowel)		prefix	out of, away from
+ecto- (ect- often before a vowel)		prefix	outside of
+en- (em- before b, m, and p)		prefix	in, into, within
+endo-, ento- (end-, ent- before a vowel)		prefix	within
+epi- (ep- before a vowel or h)		prefix	upon, over, above
+eso-		prefix	within, inner, inward
+eu-		prefix	good, normal, healthy
+ex- (e- before certain consonants; ef- before f )		prefix	out of, away from
+exo-		prefix	outside, from the outside, toward the outside
+extra- (rarely extro-)		prefix	on the outside, beyond
+hemi-		prefix	half, partial; (often) one side of the body
+heter-, hetero-		prefix	different, other, relationship to another
+homo-, homeo-		prefix	same, likeness
+hyper-		prefix	over, above, excessive, beyond normal
+hypo- (hyp- before a vowel or h)		prefix	under, deficient, below normal
+in- (il- before l; im- before b, m, and p; ir- before r)		prefix	in, into
+in- (il- before l; im- before b, m, and p; ir- before r)		prefix	not
+in- (il- before l; im- before b, m, and p; ir- before r)		prefix	very, thoroughly
+infra-		prefix	beneath, below inter-: between
+intra- (rarely intro-)		prefix	within
+meta- (met- before a vowel or h)		prefix	change, transformation, after, behind
+mono- (mon-before a vowel or h)		prefix	one, single
+mult- (often multi-)		prefix	many, much, affecting many parts
+non-		prefix	not
+ob- (oc- before c; op- before p)		prefix	against, toward; very, thoroughly
+para- (often par- before a vowel)		prefix	alongside, around, abnormal, beyond
+per- (pel- before l)		prefix	through; very, thoroughly
+peri-		prefix	around, surrounding
+post-		prefix	after, following, behind
+pre-		prefix	before, in front of
+pro-		prefix	before
+pro-		prefix	forward, in front
+pros-, prosth-		prefix	in place of
+re-		prefix	back, again
+retro-		prefix	backward, in back, behind
+se-		prefix	apart, away from
+semi-		prefix	half
+sub- (suf- before f; sup- before p)		prefix	under
+super- (often supra-)		prefix	over, above; excess
+trans-		prefix	across, through
+syn- (sym- before b, p, and m; n assimilates or is dropped before l and s)		prefix	together, with, joined
+ultra-		prefix	beyond, excess`
 
 export function parse(data, headers) {
   const reDashless = /[-,()]/
@@ -70,7 +70,7 @@ export function parse(data, headers) {
 
     fields.type = 'prefix'
     fields._search = fields.term.replace(reDashless, '')
-    fields._copy = [fields.term.toLowerCase(), fields.definition]
+    fields._copy = [fields.term.toLowerCase(), fields.pos, fields.definition]
 
     fields.copy = function(seperator) {
       return this._copy.join(seperator)
@@ -121,5 +121,5 @@ export function createResult(result) {
 // 'foreign',
 // 'chapter',
 
-export const schema = ['term', 'definition']
+export const schema = ['term', 'exceptions', 'pos', 'definition']
 export const data = parse(tsv, schema)

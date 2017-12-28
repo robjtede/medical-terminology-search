@@ -24,8 +24,6 @@ addToLib(lib, prefixes.data)
 addToLib(lib, suffixes.data)
 addToLib(lib, compsuff.data)
 
-console.log(lib)
-
 const fuse = new Fuse(lib, {
   shouldSort: true,
   threshold: 0.5,

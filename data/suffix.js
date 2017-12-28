@@ -1,86 +1,86 @@
-const tsv = `-a	forms abstract nouns: state, condition
--able	forms adjectives: capable of (being), able to
--ac (rare)	forms adjectives: pertaining to, located in
--ad	forms adverbs: indicates direction toward a part of the body: toward
--al	forms adjectives: pertaining to, located in
--an	forms adjectives: pertaining to, located in
--ant	forms adjectives translated with -ing added to the meaning of a verb; forms nouns meaning a person who or thing that does something
--ar	forms adjectives: pertaining to, located in
--arium	forms nouns: denotes a place for something: place for
--ary	forms adjectives: pertaining to
--ary	forms nouns: denotes a place for something: place for
--ase	forms names of enzymes
--asia, -asis (rare)	form abstract nouns: state, condition
--ate	forms names of chemical substances
--ate	forms adjectives: having the form of, possessing
--ation	forms nouns indicating an action or process: the act of (being), the result of (being), something that is
--ce	forms nouns: the act of (being), the state of (being)
--cle	forms diminutives: small
--culus, -cula, -culum	form diminutives: small
--cy	forms nouns: the act of (being), the state of (being)
--eal	forms adjectives: pertaining to, located in
--ean	forms adjectives: pertaining to, located in
--ellus, -ella, -ellum	form names of biological genera
--ellus, -ella, -ellum	form diminutives: small
--ema	forms abstract nouns: state, condition
--ent	forms adjectives translated with -ing added to the meaning of a verb; forms nouns that mean a person who or thing that does something
--esis	forms abstract nouns: state, condition, procedure
--etic	forms adjectives, often from nouns ending in -esis: pertaining to
--ia	forms abstract nouns. In many instances -ia appears in English as -y: state, condition
--ia	forms abstract nouns: state, condition
--iac (rare)	forms nouns: person afflicted with
--ian	forms nouns: indicates an expert in a certain field
--iasis	forms abstract nouns: disease, abnormal condition, abnormal presence of
--ible	forms adjectives: capable of (being)
--ic	forms adjectives: pertaining to, located in; many words ending in -ic have come to be used as nouns: drug, agent
--ic	forms adjectives: pertaining to
--ics, -tics	form nouns indicating a particular science or study: science or study of
--id	see -oid
--id	forms adjectives: pertaining to; in a state or condition of
--ide	forms names of chemical substances
--ient	forms adjectives translated with -ing added to the meaning of a verb; forms nouns that mean a person who or thing that does something
--il	forms diminutives: small
--ile	forms adjectives: pertaining to, capable of (being), like
--illus, -illa, -illum	form diminutives: small
--in, -ine	form names of substances
--ine	forms adjectives: pertaining to, located in
--ion	forms nouns: the act of
--ism	forms abstract nouns: state, condition, quality
--ismus	forms abstract nouns: state, condition; muscular spasm
--ist	forms nouns: a person interested in
--ite	forms names of chemical substances
--itic	forms adjectives: pertaining to; pertaining to inflammation; many words ending in
--itic have come to be used an nouns	drug, agent
--itides	plural of -itis: forms plural nouns: inflammation
--itis	forms nouns indicating an inflamed condition: inflammation
--ium (rarely -eum)	forms nouns: sometimes names a body region; membrane, connective tissue
--ive	forms adjectives: pertaining to
--ize	forms verbs: make, become, cause to be, subject to, engage in
--lent	forms adjectives: full of -ma: forms nouns: (often) abnormal or diseased condition; sometimes forms names of substances
--ment	forms nouns: agent or instrument
--oid, (rarely) -ode, -id	form both nouns and adjectives indicating a particular shape, form, or resemblance: resembling
--ole	forms diminutives: small
--olus, -ola, -olum	form diminutives: small
--oma	forms abstract nouns: usually tumor; occasionally disease
--one	forms names of chemical substances
--or	forms nouns: agent or instrument
--orium	forms nouns: place for (something)
--ory	forms adjectives: pertaining to
--ory	forms nouns: place for (something)
--ose	forms adjectives: full of, resembling; also used to form names of chemical substances
--osis	forms abstract nouns: abnormal or diseased condition
--otic	forms adjectives from nouns in -osis: pertaining to
--ous	forms adjectives: pertaining to, characterized by, full of
--sia	forms abstract nouns: state, condition
--sis	forms abstract nouns: state, condition
--ter	forms nouns: instrument, device
--tic	forms adjectives from nouns in -sis: pertaining to; many words ending in -tic have come to be used as nouns: drug, agent; person suffering from a certain disability
--tics	see -ics -ty: forms abstract nouns: state, condition
--ule	forms diminutives: small
--ulus, -ula, -ulum	form diminutives: small
--ure, -ura	form nouns: result of (an action)
--us	forms nouns: condition, person (sometimes a malformed fetus)
--y	forms abstract nouns: state, condition`
+const tsv = `-a	noun forming suffix	state, condition
+-able	adjective forming suffix	capable of (being), able to
+-ac (rare)	adjective forming suffix	pertaining to, located in
+-ad	adverbs forming suffix	indicates direction toward a part of the body: toward
+-al	adjective forming suffix	pertaining to, located in
+-an	adjective forming suffix	pertaining to, located in
+-ar	adjective forming suffix	pertaining to, located in
+-arium	noun forming suffix	denotes a place for something: place for
+-ary	adjective forming suffix	pertaining to
+-ary	noun forming suffix	denotes a place for something: place for
+-asia, -asis (rare)	form abstract nouns	state, condition
+-ate	adjective forming suffix	having the form of, possessing
+-ation	forms nouns indicating an action or process	the act of (being), the result of (being), something that is
+-ce	noun forming suffix	the act of (being), the state of (being)
+-cle	forms diminutives	small
+-culus, -cula, -culum	form diminutives	small
+-cy	noun forming suffix	the act of (being), the state of (being)
+-eal	adjective forming suffix	pertaining to, located in
+-ean	adjective forming suffix	pertaining to, located in
+-ellus, -ella, -ellum	form diminutives	small
+-ema	noun forming suffix	state, condition
+-esis	noun forming suffix	state, condition, procedure
+-etic	forms adjectives, often from nouns ending in -esis	pertaining to
+-ia	forms abstract nouns. In many instances -ia appears in English as -y	state, condition
+-ia	noun forming suffix	state, condition
+-iac (rare)	noun forming suffix	person afflicted with
+-ian	noun forming suffix	indicates an expert in a certain field
+-iasis	noun forming suffix	disease, abnormal condition, abnormal presence of
+-ible	adjective forming suffix	capable of (being)
+-ic	adjective forming suffix	pertaining to, located in; many words ending in -ic have come to be used as nouns: drug, agent
+-ic	adjective forming suffix	pertaining to
+-ics, -tics	form nouns indicating a particular science or study	science or study of
+-id	adjective forming suffix	pertaining to; in a state or condition of
+-il	forms diminutives	small
+-ile	adjective forming suffix	pertaining to, capable of (being), like
+-illus, -illa, -illum	form diminutives	small
+-ine	adjective forming suffix	pertaining to, located in
+-ion	noun forming suffix	the act of
+-ism	noun forming suffix	state, condition, quality
+-ismus	noun forming suffix	state, condition; muscular spasm
+-ist	noun forming suffix	a person interested in
+-itic	adjective forming suffix	pertaining to; pertaining to inflammation; many words ending in
+-itides	forms plural nouns	inflammation, plural of -itis
+-itis	forms nouns indicating an inflamed condition	inflammation
+-ium (rarely -eum)	noun forming suffix	sometimes names a body region; membrane, connective tissue
+-ive	adjective forming suffix	pertaining to
+-ize	forms verbs	make, become, cause to be, subject to, engage in
+-lent	adjective forming suffix	full of -ma: forms nouns: (often) abnormal or diseased condition; sometimes forms names of substances
+-ment	noun forming suffix	agent or instrument
+-oid, (rarely) -ode, -id	form both nouns and adjectives indicating a particular shape, form, or resemblance	resembling
+-ole	forms diminutives	small
+-olus, -ola, -olum	form diminutives	small
+-oma	noun forming suffix	usually tumor; occasionally disease
+-or	noun forming suffix	agent or instrument
+-orium	noun forming suffix	place for (something)
+-ory	adjective forming suffix	pertaining to
+-ory	noun forming suffix	place for (something)
+-ose	adjective forming suffix	full of, resembling; also used to form names of chemical substances
+-osis	noun forming suffix	abnormal or diseased condition
+-otic	forms adjectives from nouns in -osis	pertaining to
+-ous	adjective forming suffix	pertaining to, characterized by, full of
+-sia	noun forming suffix	state, condition
+-sis	noun forming suffix	state, condition
+-ter	noun forming suffix	instrument, device
+-tic	forms adjectives from nouns in -sis	pertaining to; many words ending in -tic have come to be used as nouns: drug, agent; person suffering from a certain disability
+-tics	form nouns indicating a particular science or study	see -ics -ty
+-ule	forms diminutives	small
+-ulus, -ula, -ulum	form diminutives	small
+-ure, -ura	form nouns	result of (an action)
+-us	noun forming suffix	condition, person (sometimes a malformed fetus)
+-y	noun forming suffix	state, condition
+-ant	noun forming suffix	forms adjectives translated with -ing added to the meaning of a verb; forms nouns meaning a person who or thing that does something
+-ase	noun forming suffix	forms names of enzymes
+-ate	noun forming suffix	forms names of chemical substances
+-ellus, -ella, -ellum	noun forming suffix	forms names of biological genera
+-ent	adjective forming suffix	forms adjectives translated with -ing added to the meaning of a verb; forms nouns that mean a person who or thing that does something
+-id		see -oid
+-ide	noun forming suffix	forms names of chemical substances
+-ient	adjective forming suffix	forms adjectives translated with -ing added to the meaning of a verb; forms nouns that mean a person who or thing that does something
+-in, -ine	noun forming suffix	form names of substances
+-ite	noun forming suffix	forms names of chemical substances
+-itic have come to be used an nouns	noun forming suffix	drug, agent
+-one	noun forming suffix	forms names of chemical substances`
 
 export function parse(data, headers) {
   const reDashless = /[-,()]/
@@ -92,7 +92,7 @@ export function parse(data, headers) {
 
     fields.type = 'suffix'
     fields._search = fields.term.replace(reDashless, '')
-    fields._copy = [fields.term.toLowerCase(), fields.definition]
+    fields._copy = [fields.term.toLowerCase(), fields.pos, fields.definition]
 
     fields.copy = function(seperator) {
       return this._copy.join(seperator)
@@ -143,5 +143,5 @@ export function createResult(result) {
 // 'foreign',
 // 'chapter',
 
-export const schema = ['term', 'definition']
+export const schema = ['term', 'pos', 'definition']
 export const data = parse(tsv, schema)
