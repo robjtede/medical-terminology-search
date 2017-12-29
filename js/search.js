@@ -13,25 +13,16 @@ import * as prefixes from '../data/prefix'
 import * as suffixes from '../data/suffix'
 import * as compsuff from '../data/compsuff'
 
-const lib = []
+const db = []
 
 function addToLib(lib, data) {
   Array.prototype.push.apply(lib, data)
 }
 
-addToLib(lib, stems.data)
-addToLib(lib, prefixes.data)
-addToLib(lib, suffixes.data)
-addToLib(lib, compsuff.data)
-
-const fuse = new Fuse(lib, {
-  shouldSort: true,
-  threshold: 0.5,
-  location: 0,
-  distance: 25,
-  minMatchCharLength: 1,
-  keys: ['_search']
-})
+addToLib(db, stems.data)
+addToLib(db, prefixes.data)
+addToLib(db, suffixes.data)
+addToLib(db, compsuff.data)
 
 const $mainWrap = document.querySelector('.main')
 const $search = document.querySelector('.search-input')
@@ -91,10 +82,17 @@ changes$.subscribe(_ => {
 
   const filter = document.forms.filter.filter.value.replace('all', '')
 
+  const lib = db.filter(({ type }) => (filter ? type === filter : true))
+
+  const fuse = new Fuse(lib, {
+    shouldSort: true,
+    minMatchCharLength: 1,
+    keys: ['_search']
+  })
+
   const results = fuse
     .search($search.value.trim())
-    .filter(({ term }, i) => term && i < 50)
-    .filter(({ type }) => (filter ? type === filter : true))
+    .filter((result, i) => i < 50)
 
   $mainWrap.scrollTop = 0
   $results.innerHTML = ''
