@@ -1,6 +1,6 @@
 const tsv = `-ectasia, -ectasis	compound suffix form	dilation, enlargement
 -ectomy	compound suffix form	surgical excision; removal of all (total excision) or part (partial excision) of an organ
--gen*	compound suffix form	substance that produces (something)
+-gen	compound suffix form	substance that produces (something)
 -genesis	compound suffix form	formation, origin
 -genic	compound suffix form	causing, producing, caused
 -genous	compound suffix form	by, produced by or in
