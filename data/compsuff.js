@@ -24,7 +24,14 @@ const tsv = `-ectasia, -ectasis	compound suffix form	dilation, enlargement
 -clast	compound suffix form	an instrument or device for breaking or crushing
 -stat	compound suffix form	a device or agent for stopping the flow of something
 -meter	compound suffix form	an instrument for measuring
--tome	compound suffix form	a device for cutting or excising`
+-tome	compound suffix form	a device for cutting or excising
+-logy, -logist	compound suffix form	study, science, the study or science of
+-malacia	compound suffix form	the softening (of tissues) of
+-sclerosis	compound suffix form	the hardening (of tissues) of
+-stenosis	compound suffix form	the narrowing (of a part of the body)
+-toxic	compound suffix form	poisonous (to an organ)
+-toxin	compound suffix form	a substance poisonous to (a part of the body)
+-logist	compound suffix form	one who specializes in a certain study or science`
 
 export function parse(data, headers) {
   const reDashless = /[-,()*]/
