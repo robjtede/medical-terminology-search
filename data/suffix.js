@@ -46,7 +46,7 @@ const tsv = `-a	noun forming suffix	state, condition, procedure, process
 -ive	adjective forming suffix	pertaining to
 -ize	verb forming suffix	make, become, cause to be, subject to, engage in
 -lent	adjective forming suffix	full of
--ma   noun forming suffix   (often) abnormal or diseased condition; sometimes forms names of substances
+-ma	noun forming suffix	(often) abnormal or diseased condition; sometimes forms names of substances
 -ment	noun forming suffix	agent or instrument
 -oid, (rarely) -ode, -id	adjective/noun forming suffix 	 indicating a particular shape, form, or resemblance, resembling
 -ole	diminutive suffix	small
