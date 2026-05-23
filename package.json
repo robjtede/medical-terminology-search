@@ -20,7 +20,7 @@
     "name": "Rob Ede",
     "email": "robjtede@icloud.com"
   },
-  "license": "ISC",
+  "license": "WTFPL",
   "dependencies": {
     "clipboard": "^1.7.1",
     "combokeys": "^3.0.0",
